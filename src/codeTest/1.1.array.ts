@@ -2,6 +2,47 @@ import MyPriorityQueue from '../dataStructure/MyPriorityQueue';
 
 export default {};
 
+function digitSum(s: string, k: number): string {
+  const sumOfString = (s: string) => {
+    if (s.length <= k) return s;
+
+    const n = s.length;
+    let result: string = '';
+    for (let i = 0; i < n; i = i + k) {
+      let num = 0;
+      for (let j = i; j < n && j < i + k; j++) {
+        num += Number.parseInt(s[j], 10);
+      }
+
+      result += num.toString();
+    }
+
+    return result;
+  };
+
+  let result = sumOfString(s);
+  while (k < result.length) {
+    result = sumOfString(result);
+  }
+
+  return result;
+}
+
+console.log(digitSum('11111222223', 3));
+
+function checkString(s: string): boolean {
+  let hasB = false;
+
+  for (const sElement of s) {
+    if (sElement === 'b') hasB = true;
+    else if (hasB && sElement === 'a') return false;
+  }
+
+  return true;
+}
+
+// console.log(checkString('aaabbb'));
+
 function shortestPath(
   n: number,
   edges: number[][],
