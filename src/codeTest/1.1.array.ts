@@ -2,6 +2,31 @@ import MyPriorityQueue from '../dataStructure/MyPriorityQueue';
 
 export default {};
 
+const getLottoNums = (fixedNums: number[] = [], count: number = 1) => {
+  const getLottoNums = () => {
+    const set: Set<number> = new Set(
+      fixedNums.filter((num) => num >= 1 && num <= 45),
+    );
+
+    while (set.size < 6) {
+      const randomNumber = Math.floor(Math.random() * 45) + 1;
+      set.add(randomNumber);
+    }
+
+    return Array.from(set).sort((a, b) => a - b);
+  };
+
+  const result: number[][] = [];
+
+  for (let i = 0; i < count; i++) {
+    result.push(getLottoNums());
+  }
+
+  return result;
+};
+
+console.log(getLottoNums([], 3));
+
 function digitSum(s: string, k: number): string {
   const sumOfString = (s: string) => {
     if (s.length <= k) return s;
